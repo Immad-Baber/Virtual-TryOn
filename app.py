@@ -9,6 +9,9 @@ Designed like an authentic consumer SaaS platform (ASOS, Zara, Stitch Fix):
 - Zero AI-generated clichés or dark container artifacts.
 """
 
+# ==============================================================================
+# 1. IMPORTS & PROJECT PATH CONFIGURATION
+# ==============================================================================
 import os
 import sys
 import time
@@ -26,9 +29,9 @@ if str(PROJECT_ROOT) not in sys.path:
 ASSETS_DIR = PROJECT_ROOT / "app_assets"
 DATA_DIR = ASSETS_DIR / "data"
 
-# ------------------------------------------------------------------------------
-# 4 Verified Garment & Model Benchmark Samples
-# ------------------------------------------------------------------------------
+# ==============================================================================
+# 2. VERIFIED BENCHMARK PAIRS (OFFLINE PRESENTATION CACHE)
+# ==============================================================================
 MALE_PERSON_1 = PROJECT_ROOT / "official_catvton_repo" / "resource" / "demo" / "example" / "person" / "men" / "model_5.png"
 MALE_KURTA_1 = PROJECT_ROOT / "sample_images" / "garments" / "pakistani" / "kurta_men_royal_blue.jpg"
 RESULT_MALE_KURTA_1 = PROJECT_ROOT / "sample_images" / "executed_results" / "live_kurta_tryon_result.png"
@@ -46,9 +49,9 @@ FEMALE_PERSON_4 = ASSETS_DIR / "ethnic_garments" / "person_female_kameez.jpg"
 FEMALE_KAMEEZ_4 = ASSETS_DIR / "ethnic_garments" / "garment_kameez_maroon.jpg"
 RESULT_FEMALE_KAMEEZ_4 = ASSETS_DIR / "ethnic_garments" / "kameez_tryon_result.png"
 
-# ------------------------------------------------------------------------------
-# Commercial Web Application CSS (Human-Built, Clean & Crisp)
-# ------------------------------------------------------------------------------
+# ==============================================================================
+# 3. UI THEME & LIGHT-MODE ENFORCEMENT
+# ==============================================================================
 PROFESSIONAL_SAAS_CSS = """
 /* Background: Clean Off-White Neutral Studio (#f8fafc) */
 html, body, .gradio-container {
@@ -337,6 +340,9 @@ function() {
 }
 """
 
+# ==============================================================================
+# 4. PRESET LOADERS & CORE TRY-ON INFERENCE ENGINE
+# ==============================================================================
 def get_preset_1_html():
     return '<div class="status-badge">✅ <b>Ready:</b> Fitted <b>Royal Blue Traditional Kurta</b> onto Male Model. High-detail fabric drape active.</div>'
 
@@ -428,7 +434,7 @@ def run_virtual_tryon(person_img, garment_img, model_choice, hf_token_str):
 
 
 # ==============================================================================
-# UI DEFINITION (AUTHENTIC COMMERCIAL SAAS APP)
+# 5. GRADIO WEB APPLICATION LAYOUT (STUDIO, COMPARISONS, RESEARCH)
 # ==============================================================================
 with gr.Blocks(title="FittingRoom — Virtual Fitting Studio") as demo:
 
@@ -626,6 +632,9 @@ with gr.Blocks(title="FittingRoom — Virtual Fitting Studio") as demo:
     )
 
 
+# ==============================================================================
+# 6. APPLICATION ENTRY POINT
+# ==============================================================================
 if __name__ == "__main__":
     print("Launching Professional FittingRoom Studio on http://127.0.0.1:7860 ...")
     demo.launch(server_name="127.0.0.1", server_port=7860, share=False, css=PROFESSIONAL_SAAS_CSS, js=JS_LIGHT_ENFORCER)
